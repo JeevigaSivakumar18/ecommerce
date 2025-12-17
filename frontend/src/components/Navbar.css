@@ -1,0 +1,28 @@
+.nav {
+  background: #232f3e;
+  padding: 15px 2rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  color: #ff9900;
+}
+
+.nav .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color : white;
+}
