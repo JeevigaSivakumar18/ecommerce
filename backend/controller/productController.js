@@ -7,7 +7,8 @@ const addProd = async(req,res) => {
             name : req.body.name,
             price : req.body.price,
             type : req.body.type,
-            review : req.body.review
+            review : req.body.review,
+             image: req.file ? req.file.filename : null 
         });
         await newProd.save();
         res.status(200).json({message : "Product added successfully"});

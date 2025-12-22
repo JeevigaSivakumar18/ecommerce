@@ -3,7 +3,8 @@ const productSchema = new mongoose.Schema(
     {
     name: {type:String , required : true},
     price : {type : Number,required : true},
-    descrip : {type: String}
+    descrip : {type: String},
+    image : {type : String}
     },{
     timestamps : true
     }

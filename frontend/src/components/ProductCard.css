@@ -45,3 +45,10 @@
 .prod-card button:hover {
   background-color: #e68a00;
 }
+.prod-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}

@@ -52,31 +52,44 @@ const myOrders = async (req, res) => {
 const allOrders = async (req, res) => {
   try {
     const orders = await Order.find()
-      .populate("userId")
-      .populate("items.productId");
+      .populate("userId", "email name")
+      .populate("items.productId", "name price");
 
     res.status(200).json(orders);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: err.message });
   }
 };
+
 
 // ================= UPDATE STATUS =================
 const updateStatus = async (req, res) => {
   try {
     const { status } = req.body;
 
-    const order = await Order.findByIdAndUpdate(
-      req.params.id,
-      { status },
-      { new: true }
-    );
+    const allowedStatus = ["Pending", "Shipped", "Delivered"];
+    if (!allowedStatus.includes(status)) {
+      return res.status(400).json({ message: "Invalid status value" });
+    }
 
-    res.status(200).json(order);
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    order.status = status;
+    await order.save();
+
+    res.status(200).json({
+      message: "Order status updated",
+      order
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
+
 
 module.exports = {
   checkout,

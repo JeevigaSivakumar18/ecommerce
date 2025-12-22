@@ -4,6 +4,7 @@ import axios from "axios";
 const AdminOrders = () => {
   const [orders, setOrders] = useState([]);
 
+
   useEffect(() => {
     const fetchOrders = async () => {
       const token = localStorage.getItem("token");
@@ -21,6 +22,19 @@ const AdminOrders = () => {
     fetchOrders();
   }, []);
 
+  const updateStatus = async (orderId, status) => {
+  const token = localStorage.getItem("token");
+
+  await axios.patch(
+    `http://localhost:5000/order/status/${orderId}`,
+    { status },
+    {
+      headers: { Authorization: `Bearer ${token}` }
+    }
+  );
+};
+
+
   return (
     <div>
       <h2>All Orders</h2>
@@ -29,7 +43,29 @@ const AdminOrders = () => {
         <div key={order._id} style={{ border: "1px solid #ccc", margin: "10px" }}>
           <p><b>User:</b> {order.userId?.email}</p>
           <p><b>Total:</b> ₹{order.totalAmount}</p>
-          <p><b>Status:</b> {order.status}</p>
+          <p>
+  <b>Status:</b>{" "}
+  <select
+    value={order.status}
+    disabled={order.status === "Delivered"}
+    onChange={async (e) => {
+      const newStatus = e.target.value;
+      await updateStatus(order._id, newStatus);
+
+      // update UI instantly
+      setOrders(prev =>
+        prev.map(o =>
+          o._id === order._id ? { ...o, status: newStatus } : o
+        )
+      );
+    }}
+  >
+    <option value="Pending">Pending</option>
+    <option value="Shipped">Shipped</option>
+    <option value="Delivered">Delivered</option>
+  </select>
+</p>
+
 
           {order.items.map(item => (
             <p key={item._id}>
